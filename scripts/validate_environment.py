@@ -58,7 +58,11 @@ L_FREQ = 1.0
 H_FREQ = 40.0
 L_TRANS = 1.0
 H_TRANS = 5.0
-FILTER_LENGTH = "1s"  # explicit, sfreq-relative -> deterministic tap count
+# Explicit tap count -> deterministic and version-independent. Must be long
+# enough for the narrowest transition band: a 1 Hz transition at 200 Hz needs
+# ~661 taps (3.3 * sfreq / trans_bw), so a 1 Hz highpass inherently requires a
+# long filter. 1025 is comfortably above that and below the signal length.
+FILTER_LENGTH = 1025
 FIR_WINDOW = "hamming"
 FIR_DESIGN = "firwin"
 PHASE = "zero"
@@ -142,7 +146,11 @@ def run_real_probe(mne) -> dict[str, np.ndarray]:
     try:
         from mne.datasets import eegbci
 
-        fnames = eegbci.load_data(REAL_SUBJECT, REAL_RUNS, verbose="error")
+        # update_path=True avoids an interactive prompt to register the data dir
+        # (which raises in a non-interactive run).
+        fnames = eegbci.load_data(
+            REAL_SUBJECT, REAL_RUNS, update_path=True, verbose="error"
+        )
         raw = mne.io.read_raw_edf(fnames[0], preload=True, verbose="error")
         eegbci.standardize(raw)  # canonical channel names
         raw.set_montage("standard_1005", on_missing="ignore", verbose="error")

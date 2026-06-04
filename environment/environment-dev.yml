@@ -15,6 +15,10 @@ channels:
   - conda-forge
 
 dependencies:
+  # Full MNE meta-package: layers the GUI/3D stack (Qt, VTK, PyVista) on top of
+  # the base env's mne-base, for interactive plotting and (later) source viz.
+  - mne>=1.8
+
   # BIDS authoring (Phase 2)
   - mne-bids>=0.15
   - pybv>=0.7          # BrainVision writer
