@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# OPTIONAL development extras, layered ON TOP of the minimal `eeg` env.
+#
+#   mamba env create -f environment/environment.yml          # base first
+#   mamba env update -f environment/environment-dev.yml      # then extras
+#
+# These are for interactive work, BIDS authoring, and figures — NOT needed to run
+# the Step 1C validation. Kept separate so the validation env stays small and the
+# cross-environment comparison stays clean. `pyqt` in particular complicates the
+# arm64 + linux solve, so it is intentionally excluded from the base.
+# ─────────────────────────────────────────────────────────────────────────────
+name: eeg
+
+channels:
+  - conda-forge
+
+dependencies:
+  # BIDS authoring (Phase 2)
+  - mne-bids>=0.15
+  - pybv>=0.7          # BrainVision writer
+  - edfio>=0.4         # EDF writer
+
+  # Interactive development
+  - jupyterlab>=4.0
+  - ipykernel
+  - ipympl
+  - matplotlib>=3.8
+
+  # Interactive MNE backend (drop on headless HPC)
+  - mne-qt-browser
+  - pyqt>=5.15
+
+  # I/O helpers for larger datasets
+  - pandas>=2.2
+  - h5py>=3.10
+  - pyarrow>=15
+
+  # Dev tooling
+  - ruff
+  - pytest-cov

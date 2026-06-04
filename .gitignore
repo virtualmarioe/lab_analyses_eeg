@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# EEG Research Platform — .gitignore
+# Principle: track *structure* (directories via .gitkeep / README), never *data*
+# or generated artifacts. Large/binary/reproducible outputs stay out of git.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+.installed.cfg
+
+# --- Caches / tooling --------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# --- Virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter -----------------------------------------------------------------
+.ipynb_checkpoints/
+notebooks/**/*.nbconvert.ipynb
+
+# --- OS ----------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+Thumbs.db
+
+# --- IDE ---------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+
+# --- Data: keep directory structure + small BIDS metadata, ignore recordings -
+# NOTE: only specific small metadata filenames are un-ignored. We deliberately do
+# NOT blanket-allow *.json / *.tsv under data/, because derivatives tables can be
+# large and would be committed by accident.
+data/raw/**
+data/bids/**
+data/derivatives/**
+data/external/**
+!data/**/.gitkeep
+!data/**/README.md
+!data/**/dataset_description.json
+!data/**/participants.tsv
+!data/**/participants.json
+!data/**/*_eeg.json          # BIDS EEG sidecars
+!data/**/*_events.json
+!data/**/*_events.tsv
+!data/**/*_channels.tsv
+!data/**/*_coordsystem.json
+!data/**/*_electrodes.tsv
+
+# --- Results: generated outputs are reproducible; do not commit --------------
+results/**
+!results/.gitkeep
+!results/**/.gitkeep
+!results/**/README.md
+
+# --- Container images (large) ------------------------------------------------
+containers/**/*.sif
+containers/**/*.simg
+containers/**/*.img
+containers/**/*.tar
+
+# --- Environment reports (machine-specific; commit deliberately if needed) ---
+environment/reports/**
+!environment/reports/.gitkeep
+!environment/reports/README.md
+
+# --- Misc --------------------------------------------------------------------
+*.log
