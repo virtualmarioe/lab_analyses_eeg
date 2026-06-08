@@ -1,0 +1,21 @@
+Platform             macOS-26.5-arm64-arm-64bit
+Python               3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]
+Executable           /Users/virtualmario/miniforge3/envs/eeg/bin/python
+CPU                  Apple M4 Pro (12 cores)
+Memory               48.0 GiB
+
+Core
+├☑ mne               1.12.1 (latest release)
+├☑ numpy             2.4.6 (OpenBLAS 0.3.33 with 12 threads)
+├☑ scipy             1.17.1
+└☑ matplotlib        3.10.9 (backend=macosx)
+
+Numerical (optional)
+├☑ sklearn           1.9.0
+└☐ unavailable       numba, nibabel, nilearn, dipy, openmeeg, cupy, pandas, h5io, h5py
+
+Visualization (optional)
+└☐ unavailable       pyvista, pyvistaqt, vtk, qtpy, ipympl, pyqtgraph, mne-qt-browser, ipywidgets, trame_client, trame_server, trame_vtk, trame_vuetify
+
+Ecosystem (optional)
+└☐ unavailable       mne-bids, mne-nirs, mne-features, mne-connectivity, mne-icalabel, mne-bids-pipeline, neo, eeglabio, edfio, curryreader, mffpy, pybv, pymef, antio, defusedxml

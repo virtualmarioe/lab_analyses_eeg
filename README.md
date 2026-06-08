@@ -11,8 +11,10 @@ containers (the reference execution environment).
 > Design principles (see [`docs/roadmap.md`](docs/roadmap.md)):
 > **Reproducibility first · BIDS first · Container first · Validation first · HPC by design.**
 
-> **Status:** Phase 1 (environment validation). The repository is intentionally
-> lean — directories are added as their phase needs them, not up front.
+> **Status:** Phase 1 (environment validation) **complete** — native conda (arm64)
+> and Neurodesk (x86_64) produce numerically equivalent output (MNE 1.12.1, ≤ 6e-16).
+> Phase 2 (BIDS project structure) is next. The repository is intentionally lean —
+> directories are added as their phase needs them, not up front.
 
 ---
 
@@ -86,8 +88,10 @@ Two probes (`scripts/validate_environment.py`):
 | Phase | Description | Status |
 |-------|-------------|--------|
 | 1A | Install Miniforge | ✅ done |
-| 1B | Install Neurodesk | 🔲 |
-| **1C** | **Validate MNE runs equivalently in conda & Neurodesk** | 🚧 current |
-| 2 | BIDS-compliant project structure | ⏭️ next |
+| 1B | Install Neurodesk | ✅ done |
+| 1C | Validate MNE runs equivalently in conda & Neurodesk | ✅ done |
+| **2** | **BIDS-compliant project structure** | ⏭️ next |
 
-Full plan: [`docs/roadmap.md`](docs/roadmap.md).
+Result: equivalent within tolerance (≤ 6e-16) across Apple arm64 and x86_64;
+reference fingerprints in [`results/baselines/`](results/baselines/). Full plan:
+[`docs/roadmap.md`](docs/roadmap.md).

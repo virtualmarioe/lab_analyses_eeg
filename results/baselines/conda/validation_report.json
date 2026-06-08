@@ -1,0 +1,88 @@
+{
+  "arrays": {
+    "real_evoked": {
+      "dtype": "float64",
+      "max": 5.467089414878412e-05,
+      "mean": -1.1644256722379172e-05,
+      "min": -8.581207300508766e-05,
+      "name": "real_evoked",
+      "peak_abs": 8.581207300508766e-05,
+      "sha256": "7a819913a2a520ba92cc7928e9160e1b254b0b2eeec2c0bba5fc0ba08c2612b7",
+      "shape": [
+        64,
+        113
+      ],
+      "std": 2.2605727058443057e-05
+    },
+    "syn_freqs": {
+      "dtype": "float64",
+      "max": 39.84375,
+      "mean": 20.5078125,
+      "min": 1.171875,
+      "name": "syn_freqs",
+      "peak_abs": 39.84375,
+      "sha256": "8067987ed9927c72ae692074810815f0b0993c53e6e66d9139b7d0cabc7902bb",
+      "shape": [
+        100
+      ],
+      "std": 11.275808612391453
+    },
+    "syn_psds": {
+      "dtype": "float64",
+      "max": 7.04300110286645e-13,
+      "mean": 1.3548379032416546e-14,
+      "min": 5.189786725404484e-17,
+      "name": "syn_psds",
+      "peak_abs": 7.04300110286645e-13,
+      "sha256": "d677c211d0698b312c82ff017a03099739c4c82a115525d2e2e7ef41c51a8ee4",
+      "shape": [
+        8,
+        100
+      ],
+      "std": 8.639072082049196e-14
+    }
+  },
+  "config": {
+    "filter": {
+      "filter_length": 1025,
+      "fir_design": "firwin",
+      "fir_window": "hamming",
+      "h_freq": 40.0,
+      "h_trans_bandwidth": 5.0,
+      "l_freq": 1.0,
+      "l_trans_bandwidth": 1.0,
+      "phase": "zero",
+      "verbose": null
+    },
+    "psd": {
+      "n_fft": 512,
+      "n_overlap": 256,
+      "n_per_seg": 512,
+      "window": "hann"
+    },
+    "real_data": true,
+    "seed": 20260604
+  },
+  "label": "conda",
+  "platform": {
+    "machine": "arm64",
+    "processor": "arm",
+    "python_implementation": "CPython",
+    "release": "25.5.0",
+    "system": "Darwin"
+  },
+  "provenance": {
+    "conda_env": "eeg",
+    "git_commit": "cf6c1399c93258d9d38dcbeff8fc24f7ba679c83",
+    "git_dirty": true,
+    "image_digest": null
+  },
+  "timestamp_utc": "2026-06-04T13:33:06.082066+00:00",
+  "versions": {
+    "mne": "1.12.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "scikit_learn": "1.9.0",
+    "scipy": "1.17.1"
+  }
+}

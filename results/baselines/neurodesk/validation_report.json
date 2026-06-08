@@ -1,0 +1,88 @@
+{
+  "arrays": {
+    "real_evoked": {
+      "dtype": "float64",
+      "max": 5.467089414878411e-05,
+      "mean": -1.1644256722379172e-05,
+      "min": -8.581207300508768e-05,
+      "name": "real_evoked",
+      "peak_abs": 8.581207300508768e-05,
+      "sha256": "f384cfa2697ae2e6838fbf71f32efe399d81fca425c6b8060e258eeeaf4a2e0b",
+      "shape": [
+        64,
+        113
+      ],
+      "std": 2.2605727058443057e-05
+    },
+    "syn_freqs": {
+      "dtype": "float64",
+      "max": 39.84375,
+      "mean": 20.5078125,
+      "min": 1.171875,
+      "name": "syn_freqs",
+      "peak_abs": 39.84375,
+      "sha256": "8067987ed9927c72ae692074810815f0b0993c53e6e66d9139b7d0cabc7902bb",
+      "shape": [
+        100
+      ],
+      "std": 11.275808612391453
+    },
+    "syn_psds": {
+      "dtype": "float64",
+      "max": 7.043001102866447e-13,
+      "mean": 1.3548379032416543e-14,
+      "min": 5.18978672540448e-17,
+      "name": "syn_psds",
+      "peak_abs": 7.043001102866447e-13,
+      "sha256": "8b936b6a53ebe3590e23f7e10d4e5671ebf2e76d6628bb5ca5d3b1eb98145198",
+      "shape": [
+        8,
+        100
+      ],
+      "std": 8.639072082049194e-14
+    }
+  },
+  "config": {
+    "filter": {
+      "filter_length": 1025,
+      "fir_design": "firwin",
+      "fir_window": "hamming",
+      "h_freq": 40.0,
+      "h_trans_bandwidth": 5.0,
+      "l_freq": 1.0,
+      "l_trans_bandwidth": 1.0,
+      "phase": "zero",
+      "verbose": null
+    },
+    "psd": {
+      "n_fft": 512,
+      "n_overlap": 256,
+      "n_per_seg": 512,
+      "window": "hann"
+    },
+    "real_data": true,
+    "seed": 20260604
+  },
+  "label": "neurodesk",
+  "platform": {
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python_implementation": "CPython",
+    "release": "6.17.0-35-generic",
+    "system": "Linux"
+  },
+  "provenance": {
+    "conda_env": null,
+    "git_commit": null,
+    "git_dirty": null,
+    "image_digest": "mne:1.12.1@sha256:aaeabdc3b95cd08e818db3d4af2ab4e4865173d33b614c5ab8e911b060552b86"
+  },
+  "timestamp_utc": "2026-06-05T11:58:11.927577+00:00",
+  "versions": {
+    "mne": "1.12.1",
+    "numpy": "2.4.6",
+    "python": "3.13.13",
+    "scikit_learn": "1.9.0",
+    "scipy": "1.17.1"
+  }
+}

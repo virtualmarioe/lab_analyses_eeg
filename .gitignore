@@ -65,10 +65,13 @@ data/external/**
 !data/**/*_electrodes.tsv
 
 # --- Results: generated outputs are reproducible; do not commit --------------
+# Exception: small committed regression baselines under results/baselines/
 results/**
 !results/.gitkeep
 !results/**/.gitkeep
 !results/**/README.md
+!results/baselines/
+!results/baselines/**
 
 # --- Container images (large) ------------------------------------------------
 containers/**/*.sif
